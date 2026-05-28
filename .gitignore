@@ -1,0 +1,32 @@
+# macOS and system files
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Editor and local workspace settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and debug output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies and generated build output
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+

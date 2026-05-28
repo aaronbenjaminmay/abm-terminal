@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aaron May // Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="terminal">
+
+    <pre class="ascii">
+ █████   █████  ██████   ██████  ███    ██   ███    ███  █████  ██    ██ 
+██   ██ ██   ██ ██   ██ ██    ██ ████   ██   ████  ████ ██   ██  ██  ██  
+███████ ███████ ██████  ██    ██ ██ ██  ██   ██ ████ ██ ███████   ████   
+██   ██ ██   ██ ██   ██ ██    ██ ██  ██ ██   ██  ██  ██ ██   ██    ██    
+██   ██ ██   ██ ██   ██  ██████  ██   ████   ██      ██ ██   ██    ██
+    </pre>
+
+    <p class="intro">
+      Welcome to my terminal homepage.<br>
+      I'm a group creative director, dungeon master, artist and music nerd.<br>
+      Type <span class="cmd">help</span> to see a list of commands.
+    </p>
+
+    <div id="output"></div>
+    <label class="sr-only" for="input">Terminal command input</label>
+    <input type="text" id="input" autofocus autocomplete="off" />
+
+    <!-- ✅ Mobile tap bar -->
+    <div class="mobile-tap-bar" onclick="focusInput()">⌨️ Tap to type</div>
+  </div>
+
+  <!-- Project Template: Name Shame -->
+  <template id="project-nameshame">
+    <pre class="ascii">
+███╗   ██╗ █████╗ ███╗   ███╗███████╗███████╗██╗  ██╗ █████╗ ███╗   ███╗███████╗
+████╗  ██║██╔══██╗████╗ ████║██╔════╝██╔════╝██║  ██║██╔══██╗████╗ ████║██╔════╝
+██╔██╗ ██║███████║██╔████╔██║█████╗  ███████╗███████║███████║██╔████╔██║█████╗  
+██║╚██╗██║██╔══██║██║╚██╔╝██║██╔══╝  ╚════██║██╔══██║██╔══██║██║╚██╔╝██║██╔══╝  
+██║ ╚████║██║  ██║██║ ╚═╝ ██║███████╗███████║██║  ██║██║  ██║██║ ╚═╝ ██║███████╗
+╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝
+    </pre>
+    <p class="response">
+      Name Shame is a lovingly AI engineered plugin born from one designer’s deep-seated frustration with default layer names like “Rectangle 123” and “Group 87.” Instead of silently suffering, I decided to roast my own poor file hygiene—and now yours too.<br><br>
+      This plugin scans your Figma file for default-named layers, serves up a spicy roast for each offender, and lets you rename them with beautifully ridiculous alternatives like “such_lazy” or “identity_crisis.” Use it for laughs, use it for cleanup, use it because your future self deserves better.<br><br>
+      File hygiene matters. Might as well make it fun. 🎉
+    </p>
+    <img src="https://miro.medium.com/v2/resize:fit:2880/format:webp/1*4oXYtVyr-7cIUx4cnhZUSQ.png" alt="Name Shame Figma plugin preview showing default layer name roasts and rename suggestions" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+    <a href="https://medium.com/@aaronmay/name-shame-building-a-vibe-coded-plugin-with-nothing-but-chatgpt-vs-code-and-spite-7b4f73d2c9d1" target="_blank" style="color:#00ffff; display:block; margin-top:1rem;">
+      → Read the full story on Medium
+    </a>
+  </template>
+
+  <!-- Project Template: Warped Tour 25 -->
+<template id="project-warped">
+  <pre class="ascii">
+__        __   _                            _             
+██╗    ██╗ █████╗ ██████╗ ██████╗ ███████╗██████╗     ██████╗ ███████╗
+██║    ██║██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗    ╚════██╗██╔════╝
+██║ █╗ ██║███████║██████╔╝██████╔╝█████╗  ██║  ██║     █████╔╝███████╗
+██║███╗██║██╔══██║██╔══██╗██╔═══╝ ██╔══╝  ██║  ██║    ██╔═══╝ ╚════██║
+╚███╔███╔╝██║  ██║██║  ██║██║     ███████╗██████╔╝    ███████╗███████║
+ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚══════╝╚═════╝     ╚══════╝╚══════╝ 
+                                                       
+  </pre>
+  <p class="response">
+    <strong>Client:</strong> Vans Warped Tour<br>
+    <strong>Project:</strong> 25th anniversary tour treatment<br>
+    <strong>Process:</strong> Taking inspiration from equipment road cases marked with stencils and spray paint I took to my punk rock roots and made stencils in my basement. Grabbed a can, some paper and made some stuff. Worked with the fine people at Vans and collaborated to create something familiar and fresh for an iconic last run.
+  </p>
+
+  <img src="https://clap-roast-55400692.figma.site/_assets/v9/b06db2bb244d278083a112b8f8d906a912cb27e3.png" alt="Warped Tour 25 visual treatment with stencil-inspired punk rock branding" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+  <img src="https://clap-roast-55400692.figma.site/_assets/v9/37f66c85a803193ba090e351e1280d70e71b0488.png" alt="Warped Tour 25 merchandise or layout mockup using distressed stencil graphics" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+  <img src="https://clap-roast-55400692.figma.site/_assets/v9/89a60ec48cd9bb1d91c6535e46ad8619ef8ece19.png" alt="Warped Tour 25 campaign artwork with road-case and spray-paint inspired design details" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+  <img src="https://clap-roast-55400692.figma.site/_assets/v9/79574de20f9c0a3204b3ca5b727d1a37eebe5331.png" alt="Warped Tour 25 branded application showing bold punk-inspired typography and graphics" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+  <img src="https://clap-roast-55400692.figma.site/_assets/v9/ac694f2825c482dd7ad52394e07a49beea4b0b64.png" alt="Warped Tour 25 final visual example from the anniversary tour treatment" style="max-width:100%; border:1px solid #333; margin-top:1rem;">
+</template>
+
+
+  <script>
+    function focusInput() {
+      document.getElementById('input').focus();
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

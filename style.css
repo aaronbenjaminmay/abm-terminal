@@ -1,0 +1,129 @@
+body {
+  background-color: #2d2d2d;
+  color: #00ff00;
+  font-family: monospace;
+  margin: 0;
+  padding: 2rem;
+}
+
+.terminal {
+  width: 100%;
+  max-width: 900px;
+  padding: 2rem;
+  background: #2d2d2d;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  scroll-behavior: smooth;
+}
+
+.ascii {
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: pre;
+  color: #00ffcc;
+  display: block;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+
+.intro {
+  color: #d0d0d0;
+  margin-bottom: 2rem;
+}
+
+.cmd {
+  color: #ffff00;
+  font-weight: bold;
+}
+
+.response {
+  color: #95bed9;
+  white-space: pre-wrap;
+  margin: 0.25rem 0;
+}
+
+#output p {
+  margin: 0.25rem 0;
+  white-space: pre-wrap;
+}
+
+.cursor {
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+#input {
+  position: fixed;
+  top: -1000px;
+  left: -1000px;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+/* Shared mobile tap bar styles (hidden by default) */
+.mobile-tap-bar {
+  display: none;
+  background: #1a1a1a;
+  color: #95bed9;
+  text-align: center;
+  padding: 1rem;
+  font-size: 14px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  cursor: pointer;
+  font-family: monospace;
+  box-shadow: 0 -1px 3px rgba(0,0,0,0.4);
+}
+
+/* Show tap bar only on small screens */
+@media (max-width: 600px) {
+  .mobile-tap-bar {
+    display: block;
+  }
+}
+
+/* Additional mobile tweaks */
+@media (max-width: 480px) {
+  .ascii {
+    font-size: 6px;
+  }
+
+  .terminal {
+    padding: 8px;
+    padding-bottom: 4rem;
+  }
+}
