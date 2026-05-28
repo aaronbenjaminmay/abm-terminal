@@ -120,6 +120,10 @@ body {
   .mobile-tap-bar {
     display: block;
   }
+
+  body.input-active .mobile-tap-bar {
+    display: none;
+  }
 }
 
 /* Additional mobile tweaks */

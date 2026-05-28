@@ -18,6 +18,10 @@ const aliases = {
 
 const knownCommands = Object.keys(commands).concat(['ford', 'ford design system', 'terminal', 'abm terminal', 'nameshame', 'warped', 'roll d20', 'idgie', 'coffee'], Object.keys(aliases));
 
+function isMobileViewport() {
+  return window.matchMedia('(max-width: 600px)').matches;
+}
+
 function appendText(text) {
   const response = document.createElement('p');
   response.classList.add('response');
@@ -62,12 +66,10 @@ function rollD20() {
   if (prefersReducedMotion) {
     response.textContent = finalOutput;
     addPromptLine();
-    scrollToBottom();
     return;
   }
 
   response.textContent = '\n\nrolling d20...\n';
-  scrollToBottom();
 
   const stages = [
     { delay: 220, text: `\n\nrolling d20: ${previewRolls[0]}\n` },
@@ -83,7 +85,6 @@ function rollD20() {
       if (stage.done) {
         addPromptLine();
       }
-      scrollToBottom();
     }, stage.delay);
   });
 }
@@ -120,7 +121,6 @@ function handleCommand(cmd) {
   if (!lowerCmd) {
     appendText(`\n\nSystem idle. Very dramatic pause. Try: help\n\n`);
     addPromptLine();
-    scrollToBottom();
     return;
   }
 
@@ -159,7 +159,6 @@ if (commands[lowerCmd]) {
   appendText(`\n\nCommand not found: ${cmd}\nSystem note: this terminal is moody, not psychic.\nTry: ${getClosestCommand(lowerCmd)} or help\n\n`);
 }
   addPromptLine();
-  scrollToBottom();
 }
 
 let inputSpan;
@@ -169,7 +168,6 @@ function addPromptLine(cmd = '') {
   line.innerHTML = `<span style="color:#fff">visitor@ABMv01:</span><span style="color:#00ff00">~$</span> <span id="live-input"></span><span class="cursor">█</span>`;
   output.appendChild(line);
   inputSpan = line.querySelector("#live-input");
-  scrollToBottom();
 }
 
 input.addEventListener('input', () => {
@@ -190,7 +188,19 @@ input.addEventListener('keydown', function (e) {
     output.appendChild(userLine);
 
     handleCommand(cmd);
+
+    if (isMobileViewport()) {
+      input.blur();
+    }
   }
+});
+
+input.addEventListener('focus', () => {
+  document.body.classList.add('input-active');
+});
+
+input.addEventListener('blur', () => {
+  document.body.classList.remove('input-active');
 });
 
 function scrollToBottom() {
